@@ -1,0 +1,39 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Círculo</ion-card-title>
+    <ion-card-subtitle>Cálculo de perímetro</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>El perímetro de un círculo corresponde a la longitud de su circunferencia.</p>
+
+    <ion-img src="assets/circulo.png" alt="Diagrama del círculo"></ion-img>
+
+    <form [formGroup]="circuloForm">
+      <ion-input
+        type="number"
+        label="Radio (cm)"
+        label-placement="stacked"
+        formControlName="radio"
+        placeholder="Ej. 5"
+      ></ion-input>
+
+      <ion-text
+        color="danger"
+        *ngIf="circuloForm.get('radio')?.touched && circuloForm.get('radio')?.invalid"
+      >
+        Ingresa un radio mayor que 0.
+      </ion-text>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="calcularPerimetro()">
+        CALCULAR EL PERÍMETRO
+      </ion-button>
+    </form>
+
+    <ion-text *ngIf="mostrarResultado && perimetro !== null">
+      <p class="ion-margin-top">
+        El perímetro es {{ perimetro | number: '1.2-2' }} cm
+      </p>
+    </ion-text>
+  </ion-card-content>
+</ion-card>
